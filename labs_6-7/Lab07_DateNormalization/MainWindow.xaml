@@ -1,0 +1,18 @@
+<Window x:Class="DateNormalization.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ЛР 07 · Нормалізація дат" Width="1120" Height="740">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top"><TextBlock Text="Нормалізація дат у тексті" FontSize="27" FontWeight="Bold" Foreground="#162B49"/><TextBlock Text="Regex · іменовані групи · DateOnly.TryParseExact" Foreground="#52627A" Margin="0,4,0,15"/></StackPanel>
+    <StackPanel DockPanel.Dock="Bottom"><TextBlock Text="{Binding Status}" Foreground="#22598F" Margin="4,13,4,0" FontWeight="SemiBold"/></StackPanel>
+    <Grid><Grid.RowDefinitions><RowDefinition Height="200"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <TextBox Grid.Row="0" Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="14"/>
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8"><Button Content="Нормалізувати" Command="{Binding NormalizeCommand}"/><Button Content="Контрольні приклади" Command="{Binding DemoCommand}"/></StackPanel>
+      <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" IsReadOnly="True"><DataGrid.Columns>
+        <DataGridTextColumn Header="Вхідний рядок" Binding="{Binding Original}" Width="2*"/>
+        <DataGridTextColumn Header="День" Binding="{Binding Day}" Width="*"/>
+        <DataGridTextColumn Header="Місяць" Binding="{Binding Month}" Width="*"/>
+        <DataGridTextColumn Header="Дата dd-MMM" Binding="{Binding Normalized}" Width="*"/>
+        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*"/>
+        <DataGridTextColumn Header="Перетворений текст" Binding="{Binding Transformed}" Width="2*"/>
+      </DataGrid.Columns></DataGrid>
+    </Grid>
+  </DockPanel>
+</Window>

@@ -1,0 +1,15 @@
+<Window x:Class="DeanNotifications.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ЛР 06 · Система сповіщень" Width="1050" Height="690">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top"><TextBlock Text="Події та сповіщення деканату" FontWeight="Bold" FontSize="26" Foreground="#162B49"/><TextBlock Text="Student → EventHandler → Logger / DeanOfficeNotifier" Foreground="#52627A" Margin="0,4,0,16"/>
+      <StackPanel Orientation="Horizontal"><StackPanel Width="270"><TextBlock Text="Оцінки студента №101"/><TextBox Text="{Binding MarksText, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+        <Button Content="Змінити оцінки" Command="{Binding ApplyCommand}"/><Button Content="Демонстрація" Command="{Binding DemoCommand}"/></StackPanel>
+      <TextBlock FontWeight="Bold" Margin="4,10"><Run Text="Середній бал: "/><Run Text="{Binding CurrentAverage}"/></TextBlock>
+      <StackPanel Orientation="Horizontal"><Button Content="Підписати / відписати деканат" Command="{Binding ToggleDeanCommand}"/><Button Content="Підписати / відписати журнал" Command="{Binding ToggleLoggerCommand}"/></StackPanel>
+      <TextBlock Text="{Binding SubscriptionStatus}" Foreground="#22598F" Margin="4,8"/><TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="4,3,4,15"/>
+    </StackPanel>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <GroupBox Grid.Column="0" Header="Журнал усіх змін" Margin="4"><DataGrid ItemsSource="{Binding Logs}" IsReadOnly="True"><DataGrid.Columns><DataGridTextColumn Header="Час" Binding="{Binding Timestamp, StringFormat=HH:mm:ss}" Width="90"/><DataGridTextColumn Header="Повідомлення" Binding="{Binding Message}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+      <GroupBox Grid.Column="1" Header="Попередження деканату" Margin="4"><DataGrid ItemsSource="{Binding Notices}" IsReadOnly="True"><DataGrid.Columns><DataGridTextColumn Header="Час" Binding="{Binding Timestamp, StringFormat=HH:mm:ss}" Width="90"/><DataGridTextColumn Header="Попередження" Binding="{Binding Message}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+    </Grid>
+  </DockPanel>
+</Window>
