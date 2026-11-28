@@ -1,0 +1,28 @@
+<Window x:Class="StudentRegistry.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ЛР 05 · Реєстр студентів" Height="760" Width="1150" MinWidth="920">
+  <DockPanel Margin="22">
+    <StackPanel DockPanel.Dock="Top"><TextBlock Text="Реєстр студентів" FontSize="28" FontWeight="Bold" Foreground="#162B49"/><TextBlock Text="Колекції · LINQ · делегати · JSON" Foreground="#52627A" Margin="0,3,0,13"/>
+      <WrapPanel><StackPanel Width="170"><TextBlock Text="Пошук за ім’ям"/><TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+        <StackPanel Width="150"><TextBlock Text="Мінімальний бал"/><TextBox Text="{Binding MinimumText, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+        <StackPanel Width="150"><TextBlock Text="Сортування"/><ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}"/></StackPanel>
+        <Button Content="Зберегти JSON" Command="{Binding SaveCommand}"/><Button Content="Завантажити JSON" Command="{Binding LoadCommand}"/><Button Content="Демонстрація" Command="{Binding SampleCommand}"/>
+      </WrapPanel>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0"><TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="#22598F" FontWeight="SemiBold"/></StackPanel>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2.4*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <DataGrid Grid.Column="0" IsReadOnly="True" ItemsSource="{Binding StudentsView}" SelectedItem="{Binding Selected}" Margin="0,12,16,0"><DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="45"/><DataGridTextColumn Header="ПІБ" Binding="{Binding Name}" Width="2*"/>
+        <DataGridTextColumn Header="Вік" Binding="{Binding Age}" Width="*"/><DataGridTextColumn Header="Маса, кг" Binding="{Binding Mass}" Width="*"/>
+        <DataGridTextColumn Header="Оцінки" Binding="{Binding MarksText}" Width="*"/><DataGridTextColumn Header="Середній" Binding="{Binding AverageMark, StringFormat=F2}" Width="*"/>
+      </DataGrid.Columns></DataGrid>
+      <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="10" Margin="0,12,0,0"><StackPanel>
+        <TextBlock Text="Дані студента" FontWeight="Bold" FontSize="18" Margin="0,0,0,12"/>
+        <TextBlock Text="ID"/><TextBox Text="{Binding IdText, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="ПІБ"/><TextBox Text="{Binding NameText, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Вік"/><TextBox Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Маса, кг"/><TextBox Text="{Binding MassText, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Оцінки (1..5 через кому)"/><TextBox Text="{Binding MarksText, UpdateSourceTrigger=PropertyChanged}"/>
+        <Button Content="Додати" Command="{Binding AddCommand}"/><Button Content="Оновити обраного" Command="{Binding UpdateCommand}"/><Button Content="Видалити обраного" Command="{Binding DeleteCommand}"/>
+      </StackPanel></Border>
+    </Grid>
+  </DockPanel>
+</Window>
